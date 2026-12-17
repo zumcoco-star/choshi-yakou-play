@@ -224,7 +224,7 @@ body.tut #top #bSkip{display:grid}
         <li><b style="--c:var(--shu)">斬</b><p>桃の木剣で斬る。続けて押すと三連撃。三撃目は重く、屍を吹き飛ばす。空中で押すと斬り下ろし。<br><kbd>J / Z</kbd></p></li>
         <li><b style="--c:#9fd4ff" class="w">長押し</b><p>「斬」を押したまま気を溜め、離すと掌心雷（雷の気の弾）を撃つ。長く溜めると大きな弾になり、屍を貫く。<br><kbd>J / Z を長押し</kbd></p></li>
         <li><b style="--c:#cfe3d9">跳</b><p>跳ぶ。大屍や屍王の地響き（地面を走る衝撃波）は跳んでかわす。<br><kbd>Space / W / ↑</kbd></p></li>
-        <li><b style="--c:var(--fu)">符</b><p>黄色い符を投げる。額に貼られた屍はしばらく動けない。封じた屍に三撃目を当てると「破」で一撃で祓える。最大5枚、時間で戻る。<br><kbd>K / X</kbd></p></li>
+        <li><b style="--c:var(--fu)">符</b><p>黄色い符を投げる。額に貼られた屍はしばらく動けない。封じた屍に「斬」の三撃目を当てると「破」になり、一撃で祓える。最大5枚、時間で戻る。<br><kbd>K / X</kbd></p></li>
         <li><b style="--c:#8fd0e0">息</b><p>押している間、息を止める。屍はハクを見失ってうろつく。長く止めてから放すと「喝」で周りの屍を押し返す。<br><kbd>L / C / Shift</kbd></p></li>
         <li><b style="--c:#f0d27a" class="w">奥義</b><p>霊力（黄色い帯）が満ちたら使える。師匠の玄翁が天に現れ、画面中の屍に雷を落とす。<br><kbd>U / V</kbd></p></li>
         <li><b style="--c:#9ff3d6">結</b><p>結界符を1枚使って結界を張る。屍は中に入れない。月見堂や道中の茶屋・宿の近くで張ると、建物ごと守る。<br><kbd>B / I</kbd></p></li>
@@ -647,7 +647,7 @@ const petLv=id=>Math.min(5,1+Math.floor(((save.pets[id]&&save.pets[id].aff)||0)/
 const QDEF={
   kill:{t:n=>`屍を${n}体祓う`,ns:[12,18,25]},
   seal:{t:n=>`符で屍を${n}体封じる`,ns:[5,8,12]},
-  ha:{t:n=>`封じた屍に「破」を${n}回決める`,ns:[2,3,5]},
+  ha:{t:n=>`封じた屍に「破」（斬の三撃目）を${n}回決める`,ns:[2,3,5]},
   kaa:{t:n=>`息を止めて「喝」を${n}回放つ`,ns:[1,2,3]},
   combo:{t:n=>`${n}連撃を出す`,ns:[10,15,20],max:true},
   night:{t:n=>`${['第一夜','第二夜','第三夜','第四夜','第五夜','最終夜'][n-1]}を突破する`,ns:[2,3,4],max:true},
@@ -3245,7 +3245,7 @@ const TUT=[
   {id:'jump',t:'跳ぶ',d:'「跳」を押して、2回跳んでみよう。',btn:'bJu',need:2,say:'大屍の地響きは、跳んでかわすんじゃ。'},
   {id:'a3',t:'三連撃',d:'練習台の屍に「斬」を3回続けて当てよう。3撃目が大技になる。（2回）',btn:'bAt',need:2,dummy:true,say:'斬を三度続けると、三撃目で屍を吹き飛ばせる。'},
   {id:'seal',t:'符で封じる',d:'「符」でお札を投げて、屍の額に貼ろう。',btn:'bTa',need:1,dummy:true,say:'額に符を貼られた屍は、しばらく動けん。'},
-  {id:'ha',t:'破',d:'封じた屍に3撃目を当てよう。「破」で一撃で祓える。封じが解けたら、もう一度「符」。',btn:'bAt',need:1,dummy:true,say:'封じた屍に三撃目、これが「破」じゃ。'},
+  {id:'ha',t:'破',d:'「破」はボタンではなく、お札で封じた屍に当てる「斬」の3撃目のこと。お札が貼れていなければ、まず「符」。貼れたら「斬」を3回続けて当てよう。',btn:'bTa',need:1,dummy:true,say:'符で封じた屍に、斬の三撃目。これが「破」じゃ。'},
   {id:'palm',t:'掌心雷',d:'「斬」を長押しして気を溜め、指を離して撃とう。長く溜めると大きな雷の弾になる。（2回）',btn:'bAt',need:2,dummy:true,say:'手のひらに雷の気を溜めて放つ、掌心雷じゃ。',init(){clearDummies();}},
   {id:'breath',t:'息を止める',d:'屍は息を嗅ぎつけて来る。「息」を長押しして、屍に見失わせよう。（屍の頭に「？」が出たら成功）',btn:'bBr',need:1,say:'屍は人の息を嗅ぎつける。息を止めれば見失うぞ。',init(){clearDummies();tut.lostT=0;tutFoe(1);}},
   {id:'kaa',t:'喝',d:'「息」を長く押してから離そう。「喝」でまわりの屍を吹き飛ばせる。',btn:'bBr',need:1,say:'長く止めた息を一気に吐けば「喝」になる。'},
@@ -3262,7 +3262,7 @@ function startTut(){
   camX=clamp(hero.x-VW/2,0,Math.max(0,WW-VW)); showBanner('訓練','月見堂の裏庭','#e8eed9',1.8); tutNext();
 }
 function tutNext(){
-  tut.i++; tut.n=0; tut.t=0; tut.wait=0;
+  tut.i++; tut.n=0; tut.t=0; tut.wait=0; tut.hl=null;
   const s=TUT[tut.i]; if(!s){tutDone();return;}
   if(s.init) s.init(); if(s.say) say('玄翁',s.say); hlBtn(s.btn);
 }
@@ -3277,6 +3277,10 @@ function updTut(dt){
   if(tut.wait>0){tut.wait-=dt; if(tut.wait<=0) tutNext(); return;}
   if(hero.fu<2&&(s.id==='seal'||s.id==='ha')) hero.fu=5;
   if(s.dummy&&!enemies.some(e=>e.dummy&&e.st!=='dead')) spawnDummy();
+  if(s.id==='ha'){ // 封じていれば「斬」、まだなら「符」を光らせる
+    const d=enemies.find(e=>e.dummy&&e.st!=='dead'), want=d&&d.sealT>0?'bAt':'bTa';
+    if(tut.hl!==want){tut.hl=want; hlBtn(want);}
+  }
   if(s.id==='move'){tut.walk+=Math.abs(hero.x-tut.lastX); tut.lastX=hero.x; if(tut.walk>=280){tut.n=1;tutClear();}}
   if(s.id==='breath'){
     if(!enemies.some(e=>e.st!=='dead'&&!e.dummy)) tutFoe(1);
