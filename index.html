@@ -47,6 +47,8 @@ button:focus-visible{outline:3px solid var(--fu);outline-offset:3px}
 @media (orientation:portrait){#ctrl{position:relative;height:clamp(220px,34vh,300px);background:linear-gradient(#0e1f1b,#07100e);border-top:1px solid rgba(232,196,76,.28)}#dpad{bottom:max(28px,env(safe-area-inset-bottom));left:max(14px,env(safe-area-inset-left))}}
 .ov{position:absolute;inset:0;z-index:6;display:none}
 .ov.show{display:flex}
+#title{overflow-y:auto;touch-action:pan-y}#title>*{margin-block:auto}
+#app:has(#title.show) #top{z-index:7}
 #title{align-items:center;background:linear-gradient(90deg,rgba(5,12,10,.9),rgba(5,12,10,.45) 55%,rgba(5,12,10,0) 85%);padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(5vw,20px,env(safe-area-inset-left));gap:clamp(18px,4vw,48px)}
 .fuda{writing-mode:vertical-rl;background:linear-gradient(100deg,#f1d667,#e2b83c 60%,#d7a930);color:#b3221a;padding:.3em .2em .5em;border:4px double #b3221a;box-shadow:0 24px 50px rgba(0,0,0,.6);transform-origin:50% -40px;animation:sway 3.6s ease-in-out infinite alternate;position:relative;flex:none;display:flex;align-items:center;gap:.1em;text-align:center}
 .fuda small{font:clamp(16px,3.4vmin,26px)/1 var(--br);letter-spacing:.2em}
@@ -63,7 +65,8 @@ button:focus-visible{outline:3px solid var(--fu);outline-offset:3px}
 .tw .best{margin:0;font:15px/1.4 var(--ui);color:var(--fu);min-height:1em}
 .tw .hint{margin:0;font-size:14px;color:rgba(232,238,217,.7)}
 @media (orientation:landscape){.tw .hint{display:none}}
-@media (max-width:560px) and (orientation:portrait){#title{flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(180deg,rgba(5,12,10,.25),rgba(5,12,10,.88) 55%)}.fuda{writing-mode:vertical-rl;align-self:center}}
+@media (max-width:560px) and (orientation:portrait) and (max-height:900px){#title{gap:10px;padding-top:max(12px,env(safe-area-inset-top))}.fuda h1{font-size:clamp(38px,6vh,58px)}.fuda small{font-size:14px}.fuda i{width:22px;height:22px}.tw{gap:10px}.tw .lead{font-size:15px;line-height:1.6}.tw .hint{display:none}.tw .best:empty{display:none}}
+@media (max-width:560px) and (orientation:portrait){#title>*{margin-block:0}#title>.fuda{margin-top:auto}#title>.tw{margin-bottom:auto}#title{flex-direction:column;justify-content:flex-start;align-items:flex-start;background:linear-gradient(180deg,rgba(5,12,10,.25),rgba(5,12,10,.88) 55%)}.fuda{writing-mode:vertical-rl;align-self:center}}
 .panel{position:absolute;inset:0;overflow-y:auto;touch-action:pan-y;background:rgba(5,12,10,.95);padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(30px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 .inner{max-width:880px;margin:0 auto}
 .panel h2{font:30px/1.1 var(--br);margin:10px 0 14px;color:var(--moon)}
